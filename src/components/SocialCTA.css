@@ -1,0 +1,113 @@
+.social-cta-section {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+.cta-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.cta-card {
+  display: flex;
+  align-items: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+  text-decoration: none;
+}
+
+.cta-card:hover {
+  transform: translateY(-10px) scale(1.02);
+}
+
+.yt-card:hover {
+  box-shadow: 0 10px 30px rgba(255, 26, 26, 0.2), inset 0 0 20px rgba(255, 26, 26, 0.1);
+  border-color: var(--accent-red);
+}
+
+.tt-card:hover {
+  box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2), inset 0 0 20px rgba(0, 240, 255, 0.1);
+  border-color: var(--accent-cyan);
+}
+
+.cta-icon-wrapper {
+  margin-right: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+}
+
+.cta-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+}
+
+.cta-content p {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.glow-accent {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  filter: blur(50px);
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.yt-glow {
+  background: var(--accent-red);
+  top: -50px;
+  right: -50px;
+}
+
+.tt-glow {
+  background: var(--accent-cyan);
+  bottom: -50px;
+  left: -50px;
+}
+
+.cta-card:hover .glow-accent {
+  opacity: 0.5;
+}
+
+/* ── Responsive ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .social-cta-section {
+    padding: 3rem 16px;
+  }
+  .cta-container {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .cta-card {
+    padding: 1.4rem;
+  }
+  .cta-content h3 {
+    font-size: 1.2rem;
+  }
+  .cta-content p {
+    font-size: 0.8rem;
+  }
+}
+
