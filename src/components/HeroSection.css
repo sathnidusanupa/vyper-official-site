@@ -194,8 +194,17 @@
   .hero-section {
     height: 100svh;
   }
+  .hero-char-wrap {
+    align-items: center;
+    justify-content: center;
+  }
   .hero-char {
-    height: 75%;
+    height: 85%;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    object-position: center;
+    transform: scale(1.3) translate(-15%, 5%);
   }
   .hero-title {
     font-size: clamp(2.2rem, 10vw, 3.5rem);
@@ -216,6 +225,6 @@
     font-size: 2rem;
   }
   .hero-char {
-    height: 65%;
+    height: 60%;
   }
 }

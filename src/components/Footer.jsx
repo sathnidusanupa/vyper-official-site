@@ -11,7 +11,7 @@ const Footer = () => {
         <div className="footer-links">
           <a href="https://www.youtube.com/channel/UC2Il_Lx2mGNCI7qxGO-KfwQ" target="_blank" rel="noopener noreferrer" className="interactive">YOUTUBE</a>
           <a href="https://www.tiktok.com/@vyper.0fficial" target="_blank" rel="noopener noreferrer" className="interactive">TIKTOK</a>
-          <a href="mailto:contact@vyperofficial.com" className="interactive">CONTACT</a>
+          <a href="mailto:admin@vyperofficial.com" className="interactive">CONTACT</a>
         </div>
       </div>
       <div className="footer-bottom">

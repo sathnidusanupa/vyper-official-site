@@ -15,17 +15,20 @@ gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   const [loading, setLoading] = useState(true);
+  const [visible, setVisible] = useState(false);
   const location = useLocation();
 
+  // When loading finishes, mark as visible after a small delay
   useEffect(() => {
-    // Smooth page transitions
-    gsap.to('.page-wrapper', {
-      opacity: 1,
-      y: 0,
-      duration: 0.6,
-      ease: 'power2.out',
-    });
-    
+    if (!loading) {
+      // Use requestAnimationFrame to ensure DOM is painted first
+      requestAnimationFrame(() => {
+        setVisible(true);
+      });
+    }
+  }, [loading]);
+
+  useEffect(() => {
     // Scroll to top on route change
     window.scrollTo(0, 0);
   }, [location.pathname]);
@@ -38,7 +41,7 @@ function App() {
       ) : (
         <>
           <Navbar />
-          <div className="page-wrapper" style={{ opacity: 0, transform: 'translateY(20px)' }}>
+          <div className={`page-wrapper ${visible ? 'page-visible' : ''}`}>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/team" element={<TeamPage />} />

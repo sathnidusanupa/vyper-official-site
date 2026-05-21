@@ -127,6 +127,7 @@ const ContentFeed = () => {
         duration: 0.7,
         stagger: 0.15,
         ease: 'back.out(1.2)',
+        clearProps: 'all',
       });
     }, sectionRef);
 

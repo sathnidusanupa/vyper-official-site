@@ -9,7 +9,7 @@ const skills = [
   {
     id: 1,
     title: '3D ARTIST',
-    desc: 'Crafting hyper-realistic environments, weapon skins, character renders, and cinematic visual assets using Blender & Cinema 4D.',
+    desc: 'Crafting hyper-realistic environments, weapon skins, character renders, and cinematic visual assets using Blender & Cinema 3D.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2L2 7l10 5 10-5-10-5z"/>

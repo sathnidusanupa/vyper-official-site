@@ -1,5 +1,5 @@
 .content-feed-section {
-  padding: 4rem 2rem 8rem;
+  padding: 4rem 2rem 6rem;
   position: relative;
   z-index: 10;
 }
@@ -40,8 +40,9 @@
 /* Grid */
 .clips-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.75rem;
+  margin-bottom: 3rem; /* Extra safety margin */
 }
 
 /* Card — now an <a> tag */
@@ -50,7 +51,8 @@
   overflow: hidden;
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   cursor: none;
-  display: block;
+  display: flex;
+  flex-direction: column;
   text-decoration: none;
 }
 
@@ -196,6 +198,7 @@
   display: flex;
   justify-content: center;
   margin-top: 3rem;
+  padding: 0 1rem;
 }
 
 .feed-cta-btn {
@@ -223,11 +226,25 @@
 
 /* Responsive */
 @media (max-width: 768px) {
+  .content-feed-section {
+    padding: 3rem 1rem 4rem;
+  }
   .clips-grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
   .section-title {
     font-size: 2rem;
   }
+  .feed-cta-row {
+    margin-top: 2.5rem;
+    padding: 0;
+  }
+  .feed-cta-btn {
+    padding: 14px 24px;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    width: 100%;
+    justify-content: center;
+  }
 }
-

@@ -21,7 +21,7 @@
 .tc-stage {
   position: relative;
   overflow: hidden;
-  padding: 30px 0 50px;  /* vertical room for scale + dots */
+  padding: 30px 0 50px;
 }
 
 /* ── Track — 3 cards always visible ─────────────── */
@@ -36,9 +36,9 @@
 .tc-card {
   flex: 0 0 calc(33.333% - 14px);
   max-width: 420px;
-  transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1),
-              opacity  0.4s ease,
-              filter   0.4s ease;
+  transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1),
+              opacity  0.5s ease,
+              filter   0.5s ease;
   cursor: pointer;
 }
 
@@ -54,7 +54,7 @@
   transform: scale(1.06);
   opacity: 1;
   filter: none;
-  cursor: default;
+  cursor: pointer;
   z-index: 2;
 }
 
@@ -81,22 +81,55 @@
   transform: scale(1.03);
 }
 
-/* ── Active card: neon glow ring ─────────────────── */
+.tc-card--active:hover .tc-img-wrap img {
+  transform: scale(1.08);
+}
+
+/* ── Active card: neon glow border (NO blinking) ── */
 .tc-glow-ring {
   position: absolute;
   inset: 0;
   border-radius: 16px;
-  border: 2px solid transparent;
-  background:
-    linear-gradient(var(--bg-primary), var(--bg-primary)) padding-box,
-    linear-gradient(135deg, var(--accent-red), var(--accent-cyan)) border-box;
   pointer-events: none;
-  animation: ring-pulse 2.5s ease-in-out infinite;
+  border: 2px solid var(--accent-red);
+  box-shadow: inset 0 0 15px rgba(255,26,26,0.1);
+  opacity: 0.7;
+  transition: opacity 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
-@keyframes ring-pulse {
-  0%, 100% { opacity: 0.7; }
-  50%       { opacity: 1; box-shadow: 0 0 25px rgba(255,26,26,0.4), 0 0 50px rgba(0,240,255,0.15); }
+.tc-card--active:hover .tc-glow-ring {
+  opacity: 1;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 20px rgba(255,26,26,0.3), 0 0 40px rgba(0,240,255,0.1), inset 0 0 15px rgba(0,240,255,0.05);
+}
+
+/* ── Expand hint (shown on hover of active card) ── */
+.tc-expand-hint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,26,26,0.4);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.tc-card--active:hover .tc-expand-hint {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ── Caption overlay (active only) ──────────────── */
@@ -109,6 +142,7 @@
   background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
   display: flex;
   align-items: flex-end;
+  z-index: 3;
 }
 
 .tc-caption {
@@ -187,6 +221,93 @@
   text-transform: uppercase;
 }
 
+/* ── Lightbox ────────────────────────────────────── */
+.tc-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: lightbox-fadein 0.3s ease forwards;
+}
+
+@keyframes lightbox-fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tc-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 5, 0.88);
+  backdrop-filter: blur(8px);
+  z-index: 0;
+}
+
+.tc-lightbox-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  cursor: default;
+  animation: lightbox-scalein 0.35s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+@keyframes lightbox-scalein {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.tc-lightbox-img {
+  max-width: 85vw;
+  max-height: 75vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 2px solid rgba(255,26,26,0.35);
+  box-shadow: 0 0 40px rgba(255,26,26,0.2), 0 20px 60px rgba(0,0,0,0.6);
+  display: block;
+}
+
+.tc-lightbox-caption {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  margin-top: 16px;
+  text-shadow: 0 0 10px rgba(255,26,26,0.4);
+}
+
+.tc-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0,0,0,0.7);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: var(--text-primary);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tc-lightbox-close:hover {
+  background: rgba(255,26,26,0.5);
+  border-color: var(--accent-red);
+  transform: scale(1.1);
+}
+
 /* ── Responsive ──────────────────────────────────── */
 @media (max-width: 768px) {
   .tc-card {
@@ -198,4 +319,14 @@
     max-width: 120px;
   }
   .tc-arrow { display: none; }
+
+  .tc-lightbox-img {
+    max-width: 92vw;
+    max-height: 70vh;
+  }
+
+  .tc-lightbox-close {
+    top: 5px;
+    right: 5px;
+  }
 }
